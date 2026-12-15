@@ -315,6 +315,27 @@ footer small{color:#d2b497;display:block;margin-top:.6rem}
 @media(max-width:720px){.authwrap{grid-template-columns:1fr;gap:.6rem}#cho{width:150px}.stage:before{width:170px;height:170px}}
 @media(max-width:860px){.story{grid-template-columns:1fr;gap:2rem}.fr{display:none}}
 @media(max-width:640px){.ar{top:auto;bottom:10px;transform:none;width:38px;height:38px;font-size:1.1rem}#car{height:500px}.sl{padding:0 6%;align-items:flex-end;padding-bottom:70px}.ov{background:linear-gradient(0deg,rgba(25,10,4,.92) 25%,rgba(25,10,4,.35))}.mq{margin-inline:-1rem}.ph{height:170px}.logo{font-size:1.2rem}.badge{right:6px}}
+
+/* ===== mejoras ===== */
+#cartb{overflow:visible;font-size:1rem;padding:.55em 1.3em}#cartb:after{display:none}
+#cnt{top:-12px;right:-12px;min-width:28px;height:28px;font-size:1rem;font-weight:700;padding:0 5px;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+#md{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:rgba(20,8,3,.6);backdrop-filter:blur(4px);padding:1rem;overflow:auto}#md.on{display:grid}
+#mb{background:var(--bg);border:3px solid var(--gold);border-radius:26px;max-width:520px;width:100%;max-height:92vh;overflow:auto;position:relative;animation:fade .35s}
+#mb .x{position:absolute;right:12px;top:12px;z-index:3;background:var(--bg)}
+.dp{height:260px;background:center/cover;display:grid;place-items:center;font-size:6rem}.mbp{padding:1.2rem 1.4rem 1.5rem}.mbp h2{margin:.4rem 0}.pm{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0}
+.hr{position:absolute;right:12px;top:10px;z-index:3;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,246,232,.92);cursor:pointer;font-size:1.2rem;transition:transform .2s}.hr:hover{transform:scale(1.2)}
+.card{cursor:pointer}.card.out .ph img{filter:grayscale(1)}.sold{position:absolute;left:12px;bottom:10px;z-index:3;background:#2a1408;color:#fff;border-radius:99px;padding:.2em .8em;font:600 .8rem Poppins}
+.srt{display:flex;gap:.6rem;flex-wrap:wrap;max-width:620px;margin:0 auto 1rem}.srt input{flex:2 1 220px;margin:0}.srt select{flex:1 1 180px;margin:0}
+.emp{text-align:center;padding:1.2rem;color:var(--mut)}.emp svg{display:block;margin:0 auto .4rem;animation:cfl 3s infinite ease-in-out}
+.ord{border:2px solid var(--bd);border-radius:18px;padding:1rem;margin-bottom:.8rem;background:var(--card)}.oh{display:flex;justify-content:space-between;align-items:center;font-size:1.2rem}.onum{font:700 1.4rem Poppins}.oa{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.tl{display:flex;gap:.2rem;margin:.8rem 0 .2rem}.tl div{flex:1;text-align:center;font-size:.72rem;opacity:.45;position:relative}.tl div:not(:first-child):before{content:"";position:absolute;top:17px;right:50%;width:100%;height:3px;background:var(--bd);z-index:0}.tl div.d:not(:first-child):before{background:var(--gold2)}
+.tl i{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;margin:0 auto .2rem;border-radius:50%;background:var(--bg2);border:2px solid var(--bd);font-style:normal}.tl .d{opacity:1}.tl .d i{background:var(--gold);border-color:var(--gold2)}.tl .c i{box-shadow:0 0 0 5px var(--glow)}
+.cfi{position:fixed;top:-14px;width:9px;height:14px;z-index:120;pointer-events:none;animation:cfall 2.6s ease-in forwards}@keyframes cfall{to{transform:translate(var(--dx),108vh) rotate(720deg)}}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin-bottom:.8rem}.kp div{background:var(--bg2);border-radius:16px;padding:.8rem;text-align:center;font-size:.8rem}.kp b{display:block;font:700 1.25rem Poppins}
+.bar{display:flex;align-items:center;gap:.5rem;font-size:.85rem;margin:.25rem 0}.bar span{width:140px}.bar i{height:12px;border-radius:9px;background:linear-gradient(90deg,var(--org),var(--gold))}.bar em{font-style:normal;font-weight:700}
+.rvc{background:var(--card);border:2px solid var(--bd);border-radius:20px;padding:1rem;box-shadow:var(--sh)}.rvc b{color:var(--gold2)}
+body.calm *,body.calm *:before,body.calm *:after{animation:none!important;transition:none!important}
+@media print{header,footer,#bot,#top{display:none}}
 </style>
 </head>
 <body>
@@ -330,6 +351,7 @@ footer small{color:#d2b497;display:block;margin-top:.6rem}
 <div class="logo" data-go="home"><img src="logo.png" alt="">ROSARIO</div>
 <a data-go="home" class="on">Inicio</a><a data-go="cat">Catálogo</a><a data-go="ped" id="lp" hidden>Mis pedidos</a><a data-go="rep" id="lr" hidden>Reportar</a><a data-go="adm" id="la" hidden>Panel admin</a>
 <select id="theme" aria-label="Tema"><option value="sistema">🖥️ Sistema</option><option value="claro">☀️ Claro</option><option value="oscuro">🌙 Oscuro</option></select>
+<button class="btn sm sec" id="calm" title="Pausar animaciones">⏸</button>
 <button class="btn sm" id="cartb">🛒 Pedido<span id="cnt">0</span></button>
 <button class="btn sm sec" id="auth">Ingresar</button>
 </div></header>
@@ -365,12 +387,13 @@ footer small{color:#d2b497;display:block;margin-top:.6rem}
 
 <div class="sec rv"><span class="eyebrow">✦ Los más pedidos ✦</span><h2>Los favoritos</h2><p class="sub">Los antojos que nuestros clientes piden una y otra vez.</p></div><div class="grid" id="fav"></div>
 
+<div class="sec rv"><span class="eyebrow">✦ Clientes reales ✦</span><h2>Lo que dicen de ROSARIO</h2></div><div class="grid" id="rvw"></div><p style="text-align:center;margin:1rem"><button class="btn sec sm" data-rv="1">⭐ Dejar mi reseña</button></p>
 <div class="banner rv"><div class="bg" id="bnbg"></div>
 <div><span class="kick">✦ Regalos con alma</span><h2 style="margin-top:.8rem">Regala algo <em>dulce</em> con sabor a Cusco</h2><p>Bombones, barras y chocotejas listos para sorprender en cualquier ocasión.</p><button class="btn gold" data-go="cat">Armar mi pedido</button></div></div>
 </section>
 
 <section class="view" id="v-cat"><div class="sec"><span class="eyebrow">✦ Catálogo ✦</span><h2>Catálogo de chocolates</h2><p class="sub">Elige tus antojos y agrégalos a tu pedido.</p></div>
-<div id="fil"></div><div class="grid" id="grid"></div></section>
+<div class="srt"><input id="q" placeholder="🔍 Buscar chocolate…"><select id="so"><option value="">Orden normal</option><option value="a">Precio: menor a mayor</option><option value="b">Precio: mayor a menor</option><option value="f">❤ Solo mis favoritos</option></select></div><div id="fil"></div><div class="grid" id="grid"></div></section>
 
 <section class="view" id="v-ped"><div class="sec"><h2>Mis pedidos</h2></div><div class="box" id="mine"></div></section>
 
@@ -379,7 +402,8 @@ footer small{color:#d2b497;display:block;margin-top:.6rem}
 <div class="box"><h3>Mis reportes</h3><div id="myrep"></div></div></section>
 
 <section class="view" id="v-adm"><div class="sec"><h2>Panel del administrador</h2></div>
-<div class="box"><h3>Agregar producto</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem"><input id="an" placeholder="Nombre"><input id="ap" type="number" placeholder="Precio S/"><input id="ac" placeholder="Categoría"><input id="ae" placeholder="Emoji 🍫" maxlength="2"><input id="ai" placeholder="o pega una URL de foto"></div><label style="display:block;margin:.6rem 0 .2rem">📷 Foto del producto (desde tu equipo)</label><input type="file" id="af" accept="image/*"><button class="btn sm" id="aadd">Agregar</button><div id="alist" style="margin-top:1rem"></div></div>
+<div class="box"><h3>Resumen</h3><div id="asum"></div></div>
+<div class="box"><h3>Agregar producto</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem"><input id="an" placeholder="Nombre"><input id="ap" type="number" placeholder="Precio S/"><input id="ac" placeholder="Categoría"><input id="ae" placeholder="Emoji 🍫" maxlength="2"><input id="ai" placeholder="o pega una URL de foto"><input id="ad" placeholder="Descripción corta"></div><label style="display:block;margin:.6rem 0 .2rem">📷 Foto del producto (desde tu equipo)</label><input type="file" id="af" accept="image/*"><button class="btn sm" id="aadd">Agregar</button><div id="alist" style="margin-top:1rem"></div></div>
 <div class="box"><h3>Clientes registrados</h3><div id="acl"></div></div><div class="box"><h3>Pedidos</h3><div id="aord"></div></div><div class="box"><h3>Reportes</h3><div id="arep"></div></div></section>
 
 <section class="view" id="v-auth"><div class="authwrap"><div class="mascot"><div class="stage"><svg id="cho" viewBox="0 0 160 180" data-st="idle" aria-hidden="true">
@@ -407,7 +431,8 @@ footer small{color:#d2b497;display:block;margin-top:.6rem}
 <small>© 2026 ROSARIO · Proyecto de Yeral Itusaca · ISTP Urusayhua</small><small>Fotografías: <a href="https://unsplash.com" target="_blank" rel="noopener" style="color:var(--gold)">Unsplash</a></small></footer>
 
 <div id="veil"></div>
-<aside id="drawer"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="pf">🛒 Mi pedido</h2><button class="btn sm sec" id="cx">✕</button></div><div id="items"></div><h3 id="tot" style="margin:1rem 0"></h3><button class="btn gold" id="conf" style="width:100%">Confirmar pedido</button></aside>
+<aside id="drawer"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="pf">🛒 Mi pedido</h2><button class="btn sm sec" id="cx">✕</button></div><div id="items"></div><h3 id="tot" style="margin:1rem 0"></h3><button class="btn gold" id="conf" style="width:100%">Confirmar pedido</button><button class="btn sec" id="cwa" style="width:100%;margin-top:.6rem">💬 Pedir por WhatsApp</button></aside>
+<div id="md"><div id="mb"><button class="btn sm sec x" id="mx">✕</button><div id="mc"></div></div></div>
 <div id="toast"></div>
 <button id="top" aria-label="Subir">↑</button>
 
@@ -433,8 +458,8 @@ const P0=[
 {id:6,n:'Barra con quinua',d:'Crocante y andina.',p:13,c:'Barras',e:'🌾',g:'#8a4a2b,#fcc400',img:U(IM.nuts)},
 {id:7,n:'Alfajores bañados',d:'Suaves, con manjar.',p:16,c:'Dulces',e:'🍪',g:'#c9873f,#fcc400',img:U(IM.cookie)},
 {id:8,n:'Chocotejas',d:'Tradición en cada bocado.',p:20,c:'Dulces',e:'🍬',g:'#c62400,#8a4a2b',img:U(IM.bars2)}];
-const mapP=r=>({id:r.id,n:r.name,d:r.description||'',p:+r.price,c:r.category||'Otros',e:r.emoji||'🍫',g:r.grad||'#5a2e1b,#8a4a2b',img:r.image_url||''});
-const mapO=r=>({id:r.id,u:r.user_email,det:r.detail,tot:+r.total,est:r.status,comp:r.voucher_path||''});
+const mapP=r=>({id:r.id,n:r.name,d:r.description||'',p:+r.price,c:r.category||'Otros',e:r.emoji||'🍫',g:r.grad||'#5a2e1b,#8a4a2b',img:r.image_url||'',out:r.in_stock===false});
+const mapO=r=>({id:r.id,u:r.user_email,det:r.detail,tot:+r.total,est:r.status,comp:r.voucher_path||'',at:r.created_at});
 const mapR=r=>({id:r.id,u:r.user_email,o:r.order_id,d:r.description,f:r.evidence_path||'',est:r.status});
 let db={prods:P0,users:[],orders:[],reps:[],me:null,prof:null};
 const save=()=>{};
@@ -447,7 +472,7 @@ async function loadMine(){if(!db.prof)return;const[o,r]=await Promise.all([sb.fr
 db.orders=(o.data||[]).map(mapO);db.reps=(r.data||[]).map(mapR);db.users=[];
 if(db.prof.rol==='admin'){const{data}=await sb.from('profiles').select('*').order('created_at',{ascending:false});db.users=data||[]}}
 async function boot(){if(!sb){toast('No cargó la librería de Supabase');return}
-try{await loadProds();const{data:{session}}=await sb.auth.getSession();if(session?.user){await loadProfile(session.user);await loadMine()}}catch(e){toast('Error de conexión')}render()}
+try{await loadProds();loadRev();const{data:{session}}=await sb.auth.getSession();if(session?.user){await loadProfile(session.user);await loadMine()}}catch(e){toast('Error de conexión')}render()}
 /* imagen: se reduce antes de subir (así nunca pesa de más) */
 function shrink(f,max=1280){return new Promise(ok=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>ok(b||f),'image/jpeg',.82)};im.onerror=()=>ok(f);im.src=u})}
 async function upImg(bucket,path,file){const b=await shrink(file);const{error}=await sb.storage.from(bucket).upload(path,b,{contentType:b.type||'image/jpeg',upsert:false});if(error)throw error;return path}
@@ -457,6 +482,28 @@ const me=()=>db.prof,adm=()=>me()?.rol==='admin';
 const money=n=>'S/ '+n.toFixed(2),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u)?u:'';
 function toast(t){const o=$('#toast');o.textContent=t;o.classList.add('on');clearTimeout(o.t);o.t=setTimeout(()=>o.classList.remove('on'),2600)}
+/* ===== mejoras: modal, favoritos, WhatsApp, pagos, línea de tiempo ===== */
+const WA='51930508729';
+const modal=h=>{$('#mc').innerHTML=h;$('#md').classList.add('on')},closeM=()=>$('#md').classList.remove('on');
+$('#md').onclick=e=>{if(e.target.id==='md')closeM()};$('#mx').onclick=closeM;
+let fav=new Set;try{fav=new Set(JSON.parse(localStorage.getItem('rf')||'[]'))}catch(e){}
+const sf=()=>{try{localStorage.setItem('rf',JSON.stringify([...fav]))}catch(e){}};
+const EM=t=>`<div class="emp"><svg viewBox="0 0 80 90" width="90"><rect x="12" y="8" width="56" height="68" rx="12" fill="#5a2e1b" stroke="#2a1408" stroke-width="3"/><circle cx="31" cy="38" r="6" fill="#fff"/><circle cx="49" cy="38" r="6" fill="#fff"/><circle cx="32" cy="39" r="3" fill="#222"/><circle cx="50" cy="39" r="3" fill="#222"/><path d="M32 54q8 8 16 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><p>${t}</p></div>`;
+function confetti(){if(document.body.classList.contains('calm'))return;for(let i=0;i<70;i++){const c=document.createElement('i');c.className='cfi';c.style.cssText=`left:${Math.random()*100}%;--dx:${(Math.random()-.5)*240}px;background:${['#fcc400','#ff6600','#c62400','#5a2e1b','#e8174b'][i%5]};animation-delay:${Math.random()*.6}s`;document.body.append(c);setTimeout(()=>c.remove(),3400)}}
+const ST=['pendiente','comprobante enviado','pagado','entregado'],SI=['🕒','📎','💰','📦'],SN=['Pendiente','Comprobante','Pagado','Entregado'];
+const tl=o=>{if(o.est==='cancelado')return'<p><span class="st" style="background:#e8b4a8">✖ Cancelado</span></p>';const k=ST.indexOf(o.est);return'<div class="tl">'+ST.map((s,i)=>`<div class="${i<=k?'d':''} ${i===k?'c':''}"><i>${SI[i]}</i>${SN[i]}</div>`).join('')+'</div>'};
+const ordHTML=o=>`<div class="ord"><div class="oh"><b class="onum">Pedido #${o.id}</b><b>${money(o.tot)}</b></div><p>${esc(o.det)}</p>${tl(o)}<div class="oa">${o.est==='pendiente'?`<button class="btn sm" data-pay="${o.id}">💳 Pagar</button><button class="btn sm sec" data-can="${o.id}">Cancelar</button>`:''}${o.comp?`<button class="btn sm sec" data-vp="${o.id}">📎 Ver comprobante</button>`:''}<button class="btn sm sec" data-wa="${o.id}">💬 WhatsApp</button><button class="btn sm sec" data-pr="${o.id}">🖨️ PDF</button></div></div>`;
+const wa=t=>open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank');
+function printO(id){const o=db.orders.find(x=>x.id==id);if(!o)return;const w=open('','_blank');if(!w)return toast('Permite las ventanas emergentes');w.document.write(`<title>Pedido #${o.id}</title><body style="font-family:sans-serif;max-width:480px;margin:2rem auto"><h1>🍫 ROSARIO</h1><h2>Pedido #${o.id}</h2><p>Cliente: ${esc(o.u||'')}</p><p>Fecha: ${o.at?new Date(o.at).toLocaleString('es-PE'):''}</p><p>${esc(o.det)}</p><h3>Total: ${money(o.tot)}</h3><p>Estado: ${o.est}</p><script>print()<\/script>`);w.document.close()}
+function addN(id,n){if(!me()){closeM();toast('Ingresa para pedir 🍫');return go('auth')}cart[id]=(cart[id]||0)+n;toast('Agregado al pedido ✅');upd();const b=$('#cartb');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+function detail(id){const p=db.prods.find(x=>x.id==id);if(!p)return;const im=safeUrl(p.img||'');
+modal(`<div class="dp" style="background-image:${im?`url('${esc(im)}'),`:''}linear-gradient(135deg,${p.g})">${im?'':esc(p.e)}</div><div class="mbp"><span class="tag">${esc(p.c)}</span><h2 class="pf">${esc(p.n)}</h2><p>${esc(p.d||'Chocolate artesanal ROSARIO.')}</p><h3>${money(p.p)}</h3>${p.out?'<p><span class="st">Agotado</span></p>':`<div class="q" style="margin:.6rem 0"><button data-dq="-1">−</button> <b id="dqn">1</b> <button data-dq="1">+</button></div><button class="btn gold" data-da="${p.id}" style="width:100%">Agregar al pedido</button>`}</div>`)}
+function payM(id){const o=db.orders.find(x=>x.id==id);if(!o)return;modal(`<div class="mbp"><h2 class="pf">Pedido #${o.id} · ${money(o.tot)}</h2><p>Elige cómo pagar:</p><div class="pm"><button class="btn" data-pm="y${id}">📱 Yape (QR)</button><button class="btn sec" data-pm="t${id}">💳 Tarjeta</button></div><div id="pmb"></div></div>`)}
+function sumHTML(){const td=new Date().toDateString(),ven=db.orders.filter(o=>o.at&&new Date(o.at).toDateString()===td&&['pagado','entregado'].includes(o.est)).reduce((a,o)=>a+o.tot,0),pen=db.orders.filter(o=>['pendiente','comprobante enviado'].includes(o.est)).length,c={};
+db.orders.filter(o=>o.est!=='cancelado').forEach(o=>o.det.split(', ').forEach(x=>{const m=x.match(/^(\d+)× (.+)$/);if(m)c[m[2]]=(c[m[2]]||0)+ +m[1]}));const t=Object.entries(c).sort((a,b)=>b[1]-a[1]),mx=t[0]?t[0][1]:1;
+return`<div class="kp"><div><b>${money(ven)}</b>Ventas de hoy (pagadas)</div><div><b>${pen}</b>Pedidos por atender</div><div><b>${t[0]?esc(t[0][0]):'—'}</b>Más pedido</div></div>`+t.slice(0,5).map(([n,q])=>`<div class="bar"><span>${esc(n)}</span><i style="width:${q/mx*100}%"></i><em>${q}</em></div>`).join('')}
+async function loadRev(){try{const{data}=await sb.from('reviews').select('*').order('id',{ascending:false}).limit(6);db.rv=data||[]}catch(e){db.rv=[]}rvR()}
+const rvR=()=>{$('#rvw').innerHTML=(db.rv||[]).map(r=>`<div class="rvc"><b>${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</b><p>${esc(r.comment||'')}</p><small>— ${esc(r.user_name||'Cliente')}</small></div>`).join('')||EM('Pronto verás aquí lo que dicen nuestros clientes 🍫')};
 /* ===== cortina ===== */
 (()=>{const h=$('#ct');h.innerHTML=[...h.textContent].map((c,i)=>`<span style="animation-delay:${.5+i*.1}s">${c}</span>`).join('');
 const c=$('#curtain');['🍫','🌿','✨','☕','🟤','✦'].forEach((e,i)=>{for(let k=0;k<3;k++){const s=document.createElement('span');s.className='cb';s.textContent=e;s.style.cssText=`left:${Math.random()*96}%;animation-duration:${6+Math.random()*7}s;animation-delay:${-Math.random()*10}s;font-size:${1+Math.random()*1.2}rem`;c.append(s)}})})();
@@ -490,22 +537,22 @@ $('#mqi').innerHTML=[...mt,...mt,...mt,...mt].map(t=>`<span>✦ ${t}</span>`).jo
 $('#arch').style.backgroundImage=`url('${U(IM.pods2,900)}')`;
 $('#bnbg').style.backgroundImage=`url('${U(IM.beans,1600)}')`;
 /* ===== catálogo ===== */
-const card=(p,i)=>{const img=safeUrl(p.img||'');return`<div class="card" tabindex="0" style="--i:${i}" data-p="${p.id}"><div class="ph" style="background:linear-gradient(135deg,${p.g||'#5a2e1b,#8a4a2b'})">${esc(p.e||'🍫')}${img?`<img src="${esc(img)}" alt="${esc(p.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="tag">${esc(p.c)}</span><span class="pb">${money(p.p)}</span></div><div class="b"><h3>${esc(p.n)}</h3><small>${esc(p.d||'')}</small><button class="btn sm" data-add="${p.id}">Agregar al pedido</button></div></div>`};
+const card=(p,i)=>{const img=safeUrl(p.img||'');return`<div class="card${p.out?' out':''}" tabindex="0" style="--i:${i}" data-p="${p.id}"><div class="ph" style="background:linear-gradient(135deg,${p.g||'#5a2e1b,#8a4a2b'})">${esc(p.e||'🍫')}${img?`<img src="${esc(img)}" alt="${esc(p.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="tag">${esc(p.c)}</span><button class="hr" data-fv="${p.id}" aria-label="Favorito">${fav.has(p.id)?'❤️':'🤍'}</button>${p.out?'<span class="sold">Agotado</span>':''}<span class="pb">${money(p.p)}</span></div><div class="b"><h3>${esc(p.n)}</h3><small>${esc(p.d||'')}</small>${p.out?'<button class="btn sm" disabled style="opacity:.5">Agotado</button>':`<button class="btn sm" data-add="${p.id}">Agregar al pedido</button>`}</div></div>`};
 function render(){const cats=['Todas',...new Set(db.prods.map(p=>p.c))];if(!cats.includes(curCat))curCat='Todas';
 $('#fil').innerHTML=cats.map(c=>`<button class="${c===curCat?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
-$('#grid').innerHTML=db.prods.filter(p=>curCat==='Todas'||p.c===curCat).map(card).join('');$('#fav').innerHTML=db.prods.slice(0,4).map(card).join('');
+{const q=nz($('#q').value),so=$('#so').value;let l=db.prods.filter(p=>(curCat==='Todas'||p.c===curCat)&&(!q||nz(p.n+' '+p.d).includes(q))&&(so!=='f'||fav.has(p.id)));if(so==='a')l.sort((a,b)=>a.p-b.p);if(so==='b')l.sort((a,b)=>b.p-a.p);$('#grid').innerHTML=l.map(card).join('')||`<div style="grid-column:1/-1">${EM('No encontré chocolates con ese filtro 🔍')}</div>`}$('#fav').innerHTML=db.prods.slice(0,4).map(card).join('');
 const u=me();$('#auth').textContent=u?'Salir ('+u.name.split(' ')[0]+(u.rol==='admin'?' · admin':'')+')':'Ingresar';$('#lp').hidden=$('#lr').hidden=!u;$('#la').hidden=!adm();
 const mo=db.orders.filter(o=>o.u===db.me);
-$('#mine').innerHTML=mo.length?'<table><tr><th>N°</th><th>Detalle</th><th>Total</th><th>Estado</th><th></th></tr>'+mo.map(o=>`<tr><td>#${o.id}</td><td>${esc(o.det)}</td><td>${money(o.tot)}</td><td><span class="st">${o.est}</span></td><td>${o.est==='pendiente'?`<input type="file" accept="image/*" data-cmp="${o.id}" style="margin:0;font-size:.75rem"><button class="btn sm sec" data-can="${o.id}">Cancelar</button>`:o.comp?`<button class="btn sm sec" data-vp="${o.id}">📎 Ver comprobante</button>`:''}</td></tr>`).join('')+'</table>':'Aún no tienes pedidos. ¡Ve al catálogo! 🍫';
+$('#mine').innerHTML=mo.length?mo.map(ordHTML).join(''):EM('Aún no tienes pedidos. ¡Ve al catálogo! 🍫');
 $('#rpo').innerHTML=mo.map(o=>`<option value="${o.id}">#${o.id} · ${esc(o.det.slice(0,30))}</option>`).join('')||'<option value="">(sin pedidos)</option>';
 $('#myrep').innerHTML=db.reps.filter(r=>r.u===db.me).map(r=>`<p>Pedido #${r.o}: ${esc(r.d)} — <span class="st">${r.est}</span> ${r.f?'📷':''}</p>`).join('')||'<p>Sin reportes.</p>';
-if(adm()){$('#alist').innerHTML='<table>'+db.prods.map(p=>`<tr><td>${esc(p.e||'')} ${esc(p.n)}</td><td>${money(p.p)}</td><td><button class="btn sm sec" data-pe="${p.id}">Editar precio</button> <button class="btn sm sec" data-pd="${p.id}">Eliminar</button></td></tr>`).join('')+'</table>';
-$('#aord').innerHTML=db.orders.length?'<table>'+db.orders.map(o=>`<tr><td>#${o.id} ${esc(o.u)}</td><td>${money(o.tot)}</td><td>${o.comp?`<button class="btn sm sec" data-vp="${o.id}">📎 Ver</button>`:'sin comprobante'}</td><td><select data-es="${o.id}" style="margin:0">${['pendiente','comprobante enviado','pagado','entregado','cancelado'].map(s=>`<option ${s===o.est?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')+'</table>':'Sin pedidos.';
+if(adm()){$('#alist').innerHTML='<table>'+db.prods.map(p=>`<tr><td>${esc(p.e||'')} ${esc(p.n)}</td><td>${money(p.p)}</td><td><button class="btn sm sec" data-ag="${p.id}">${p.out?'✅ Hay stock':'🚫 Agotar'}</button> <button class="btn sm sec" data-pe="${p.id}">Editar precio</button> <button class="btn sm sec" data-pd="${p.id}">Eliminar</button></td></tr>`).join('')+'</table>';
+$('#aord').innerHTML=db.orders.length?'<table>'+db.orders.map(o=>`<tr><td>#${o.id} ${esc(o.u)}</td><td>${money(o.tot)}</td><td>${o.comp?`<button class="btn sm sec" data-vp="${o.id}">📎 Ver</button>`:'sin comprobante'} <button class="btn sm sec" data-pr="${o.id}">🖨️</button></td><td><select data-es="${o.id}" style="margin:0">${['pendiente','comprobante enviado','pagado','entregado','cancelado'].map(s=>`<option ${s===o.est?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')+'</table>':'Sin pedidos.';
 $('#acl').innerHTML=db.users.length?'<table><tr><th>Correo</th><th>Nombre</th><th>Rol</th></tr>'+db.users.map(u=>`<tr><td>${esc(u.email)}</td><td>${esc(u.name||'')}</td><td>${u.role==='admin'?'👑 admin':'cliente'}</td></tr>`).join('')+'</table>':'Aún no hay clientes.';
 $('#arep').innerHTML=db.reps.length?db.reps.map(r=>`<p>#${r.o} · ${esc(r.u)}: ${esc(r.d)} ${r.f?`<button class="btn sm sec" data-ve="${r.id}">📷 Ver foto</button>`:''} <span class="st">${r.est}</span> ${r.est==='abierto'?`<button class="btn sm" data-rs="${r.id}">Marcar resuelto</button>`:''}</p>`).join(''):'Sin reportes.'}
-upd()}
+rvR();$('#asum').innerHTML=adm()?sumHTML():'';upd()}
 function upd(){let t=0;const it=Object.entries(cart).map(([id,q])=>{const p=db.prods.find(x=>x.id==id);if(!p)return'';t+=p.p*q;const im=safeUrl(p.img||'');return`<div class="li"><span class="th" style="${im?`background-image:url('${esc(im)}')`:''}">${im?'':esc(p.e||'🍫')}</span><b>${esc(p.n)}<br><small>${money(p.p)}</small></b><span class="q"><button data-q="${id}:-1">−</button> ${q} <button data-q="${id}:1">+</button></span></div>`}).join('');
-$('#items').innerHTML=it||'<p>Tu pedido está vacío.</p>';$('#tot').textContent='Total: '+money(t);const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cnt').textContent=n;$('#cnt').style.display=n?'grid':'none'}
+$('#items').innerHTML=it||EM('Tu pedido está vacío 🍫');$('#tot').textContent='Total: '+money(t);const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cnt').textContent=n;$('#cnt').style.display=n?'grid':'none'}
 const drawerOpen=o=>{$('#drawer').classList.toggle('on',o);$('#veil').classList.toggle('on',o)};
 async function run(fn){try{await fn()}catch(e){toast(errES(e.message||e))}}
 async function setO(id,patch,msg){run(async()=>{const{error}=await sb.from('orders').update(patch).eq('id',id);if(error)throw error;await loadMine();render();if(msg)toast(msg)})}
@@ -519,20 +566,36 @@ else if(v=d('data-pd')){if(confirm('¿Eliminar este producto?'))run(async()=>{co
 else if(v=d('data-pe')){const n=parseFloat(prompt('Nuevo precio (S/):'));if(n>0)run(async()=>{const{error}=await sb.from('products').update({price:n}).eq('id',v);if(error)throw error;await loadProds();render();toast('Precio actualizado')})}
 else if(v=d('data-rs')){run(async()=>{const{error}=await sb.from('reports').update({status:'resuelto'}).eq('id',v);if(error)throw error;await loadMine();render()})}
 else if(v=d('data-vp')){const o=db.orders.find(o=>o.id==v);if(o?.comp)verFoto('comprobantes',o.comp)}
-else if(v=d('data-ve')){const r=db.reps.find(r=>r.id==v);if(r?.f)verFoto('evidencias',r.f)}});
+else if(v=d('data-ve')){const r=db.reps.find(r=>r.id==v);if(r?.f)verFoto('evidencias',r.f)}
+else if(v=d('data-fv')){const n=+v;fav.has(n)?fav.delete(n):fav.add(n);sf();render()}
+else if(v=d('data-dq')){const e=$('#dqn');e.textContent=Math.max(1,Math.min(99,+e.textContent+ +v))}
+else if(v=d('data-da')){addN(v,+$('#dqn').textContent);closeM()}
+else if(v=d('data-pay')){payM(v)}
+else if(v=d('data-pm')){const id=v.slice(1),o=db.orders.find(x=>x.id==id);$('#pmb').innerHTML=v[0]==='y'?`<div style="text-align:center"><img src="img/yape-qr.png" alt="QR Yape" style="width:230px;border-radius:16px"><p>Yapea <b>${money(o.tot)}</b> al <b>930 508 729</b></p><p><small>Después sube la captura de tu pago:</small></p><input type="file" accept="image/*" data-cmp="${id}"></div>`:`<div class="box" style="margin-top:1rem"><label>Nombre en la tarjeta</label><input autocomplete="off"><label>Número de tarjeta</label><input inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="off"><div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem"><div><label>Vence</label><input placeholder="MM/AA" maxlength="5" autocomplete="off"></div><div><label>CVV</label><input type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div></div><button class="btn gold" data-pc="${id}" style="width:100%">Continuar</button><small>Demostración del proyecto: el proceso termina aquí. No se cobra ni se guarda ningún dato de la tarjeta.</small></div>`}
+else if(v=d('data-pc')){$('#pmb').innerHTML=EM('Aquí termina el pago con tarjeta (demostración). Para pagar de verdad, usa Yape y sube tu comprobante 🙂')+`<button class="btn sm" data-pm="y${v}" style="width:100%">📱 Pagar con Yape</button>`}
+else if(v=d('data-wa')){const o=db.orders.find(x=>x.id==v);if(o)wa(`Hola ROSARIO 🍫, soy ${me().name}. Mi pedido #${o.id}: ${o.det}. Total: ${money(o.tot)}.`)}
+else if(v=d('data-pr')){printO(v)}
+else if(v=d('data-ag')){const p=db.prods.find(x=>x.id==v);run(async()=>{const{error}=await sb.from('products').update({in_stock:!!p.out}).eq('id',v);if(error)throw error;await loadProds();render();toast(p.out?'Producto disponible':'Marcado como agotado')})}
+else if(v=d('data-rv')){if(!me()){toast('Ingresa para opinar 🙂');return go('auth')}modal('<div class="mbp"><h2 class="pf">Tu reseña</h2><select id="rvs"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select><textarea id="rvt" rows="3" placeholder="¿Qué te pareció?"></textarea><button class="btn gold" data-rs2="1" style="width:100%">Enviar reseña</button></div>')}
+else if(v=d('data-rs2')){const c=$('#rvt').value.trim();if(!c)return toast('Escribe tu opinión');run(async()=>{const{error}=await sb.from('reviews').insert({user_id:db.prof.id,user_name:me().name,rating:+$('#rvs').value,comment:c});if(error)throw new Error('Podrás opinar cuando tu pedido esté pagado 🙂');closeM();await loadRev();toast('¡Gracias por tu reseña! ⭐')})}
+else if(v=d('data-p')){detail(v)}});
 document.addEventListener('change',e=>{const t=e.target;
 if(t.dataset.cmp){const f=t.files[0];if(!f)return;if(!okImg(f))return toast('Elige una imagen (foto o captura)'),t.value='';const id=t.dataset.cmp;toast('Subiendo comprobante…');
-run(async()=>{const path=await upImg('comprobantes',`${db.prof.id}/${id}-${Date.now()}.jpg`,f);const{error}=await sb.from('orders').update({voucher_path:path,status:'comprobante enviado'}).eq('id',id);if(error)throw error;await loadMine();render();toast('Comprobante enviado 📎')})}
+run(async()=>{const path=await upImg('comprobantes',`${db.prof.id}/${id}-${Date.now()}.jpg`,f);const{error}=await sb.from('orders').update({voucher_path:path,status:'comprobante enviado'}).eq('id',id);if(error)throw error;await loadMine();render();closeM();confetti();toast('Comprobante enviado 📎')})}
 if(t.dataset.es){setO(t.dataset.es,{status:t.value},'Estado actualizado')}});
 $('#cartb').onclick=()=>drawerOpen(true);$('#cx').onclick=()=>drawerOpen(false);$('#veil').onclick=()=>drawerOpen(false);
 $('#conf').onclick=()=>{const k=Object.keys(cart);if(!k.length)return toast('Agrega productos primero');
-run(async()=>{const{error}=await sb.rpc('create_order',{items:k.map(i=>({id:+i,qty:cart[i]}))});if(error)throw error;cart={};await loadMine();render();drawerOpen(false);toast('¡Pedido confirmado! Sube tu comprobante 🎉');go('ped')})};
+run(async()=>{const{data,error}=await sb.rpc('create_order',{items:k.map(i=>({id:+i,qty:cart[i]}))});if(error)throw error;cart={};await loadMine();render();drawerOpen(false);confetti();toast('¡Pedido confirmado! 🎉');go('ped');payM(data.id)})};
+$('#cwa').onclick=()=>{const k=Object.keys(cart);if(!k.length)return toast('Agrega productos primero');let t=0;const l=k.map(i=>{const p=db.prods.find(x=>x.id==i);t+=p.p*cart[i];return cart[i]+'× '+p.n}).join(', ');wa(`Hola ROSARIO 🍫, quiero pedir: ${l}. Total: ${money(t)}.`)};
+$('#q').oninput=render;$('#so').onchange=render;
+const setCalm=on=>{document.body.classList.toggle('calm',on);$('#calm').textContent=on?'▶':'⏸';try{localStorage.setItem('rc',on?'1':'')}catch(e){}};
+$('#calm').onclick=()=>setCalm(!document.body.classList.contains('calm'));try{setCalm(!!localStorage.getItem('rc'))}catch(e){}
 $('#rps').onclick=()=>{const f=$('#rpf').files[0],o=$('#rpo').value,d=$('#rpd').value.trim();if(!o||!d)return toast('Elige pedido y describe el problema');if(f&&!okImg(f))return toast('Elige una imagen');
 run(async()=>{let ev=null;if(f)ev=await upImg('evidencias',`${db.prof.id}/${Date.now()}.jpg`,f);const{error}=await sb.from('reports').insert({user_id:db.prof.id,user_email:db.prof.email,order_id:+o,description:d,evidence_path:ev});if(error)throw error;$('#rpd').value='';$('#rpf').value='';await loadMine();render();toast('Reporte enviado 📨')})};
 $('#aadd').onclick=()=>{const n=$('#an').value.trim(),p=parseFloat($('#ap').value),f=$('#af').files[0];if(!n||!(p>0))return toast('Completa nombre y precio');if(f&&!okImg(f))return toast('La foto debe ser una imagen');
 run(async()=>{let img=safeUrl($('#ai').value.trim());if(f){toast('Subiendo foto…');const path=await upImg('productos',`${Date.now()}.jpg`,f);img=sb.storage.from('productos').getPublicUrl(path).data.publicUrl}
-const{error}=await sb.from('products').insert({name:n,price:p,category:$('#ac').value.trim()||'Otros',emoji:$('#ae').value||'🍫',description:'',grad:'#5a2e1b,#c62400',image_url:img||null});if(error)throw error;
-['an','ap','ac','ae','ai','af'].forEach(i=>$('#'+i).value='');await loadProds();render();toast('Producto agregado ✅')})};
+const{error}=await sb.from('products').insert({name:n,price:p,category:$('#ac').value.trim()||'Otros',emoji:$('#ae').value||'🍫',description:$('#ad').value.trim(),grad:'#5a2e1b,#c62400',image_url:img||null});if(error)throw error;
+['an','ap','ac','ae','ai','ad','af'].forEach(i=>$('#'+i).value='');await loadProds();render();toast('Producto agregado ✅')})};
 /* auth */
 $('#auth').onclick=()=>{if(me()){run(async()=>{await sb.auth.signOut();db.prof=null;db.me=null;db.orders=[];db.reps=[];db.users=[];cart={};toast('Sesión cerrada');go('home')})}else go('auth')};
 $('#sw').onclick=e=>{e.preventDefault();mode=mode==='in'?'up':'in';$('#atit').textContent=$('#go').textContent=mode==='in'?'Ingresar':'Crear cuenta';$('#sw').textContent=mode==='in'?'Crear cuenta':'Ya tengo cuenta';$('#nmw').hidden=mode==='in'};
@@ -567,7 +630,7 @@ const hi=sel=>{document.querySelectorAll('.hl').forEach(x=>x.classList.remove('h
 const addP=id=>{if(!me()){toast('Ingresa para pedir 🍫');return go('auth')}cart[id]=(cart[id]||0)+1;toast('Agregado al pedido ✅');upd();const b=$('#cartb');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')};
 const A={cat:['Ver catálogo',()=>go('cat')],ped:['Mis pedidos',()=>go('ped')],rep:['Reportar',()=>go('rep')],auth:['Ingresar / Crear cuenta',()=>go('auth')],cart:['Abrir mi pedido',()=>drawerOpen(true)],
 fb:['Facebook',()=>open('https://www.facebook.com/share/1KiDgZk775/','_blank')],ig:['Instagram',()=>open('https://www.instagram.com/comyera','_blank')],tt:['TikTok',()=>open('https://www.tiktok.com/@deni987_18','_blank')],
-th:['Mostrarme dónde',()=>hi('#theme')]};
+th:['Mostrarme dónde',()=>hi('#theme')],wa:['WhatsApp',()=>open('https://wa.me/'+WA,'_blank')]};
 const lista=a=>a.map(p=>'• '+p.n+' — '+money(p.p)).join('\n');
 function findProds(t){const w=t.split(' ');let best=[],top=0;db.prods.forEach(p=>{const tk=nz(p.n).split(' ').filter(x=>(x.length>=4||/^\d+$/.test(x))&&!GEN.includes(x));
 const sc=tk.filter(k=>{const st=k.length>4?k.slice(0,k.length-1):k;return w.some(x=>x.startsWith(st)||(x.length>=4&&st.startsWith(x)))}).length;
@@ -582,7 +645,7 @@ const pr=findProds(t);const buy=R(/pedir|comprar|quiero|agrega|llevar|dame|orden
 if(pr.length===1){const p=pr[0];lastP=p;return[`${p.e||'🍫'} ${p.n}: ${money(p.p)}.\n${p.d||''} Categoría: ${p.c}.`+(buy?'\n¿Lo agrego a tu pedido?':''),[['Agregar al pedido',()=>addP(p.id)],A.cat]]}
 if(pr.length>1)return['Encontré varias opciones:\n'+lista(pr)+'\n¿Cuál te interesa?',[A.cat]];
 if(lastP&&R(/^(y |entonces )?(cuanto|que precio|precio|vale|cuesta|que es|de que|como es)/,t)&&!R(/todos|catalogo|productos/,t)){const p=lastP;return[`${p.n}: ${money(p.p)}. ${p.d||''}`,[['Agregar al pedido',()=>addP(p.id)]]]}
-if(R(/yape|pago|pagar|deposito|comprobante|transferen|plin|captura/,t))return['Para pagar: 1) Confirma tu pedido en 🛒. 2) Paga por Yape o depósito. 3) Entra a "Mis pedidos" y sube la captura de tu comprobante (imagen de tomando una foto o captura (se comprime sola)). Luego el administrador la revisa y cambia el estado a "pagado".\nSi necesitas el número de Yape, consúltalo por las redes de ROSARIO.',[A.ped,A.ig]];
+if(R(/yape|pago|pagar|deposito|comprobante|transferen|plin|captura/,t))return['Para pagar: 1) Confirma tu pedido en 🛒. 2) Paga por Yape o depósito. 3) Entra a "Mis pedidos" y sube la captura de tu comprobante (imagen de tomando una foto o captura (se comprime sola)). Luego el administrador la revisa y cambia el estado a "pagado".\nEl Yape es 930 508 729 y al confirmar tu pedido también te mostramos el QR.',[A.ped,A.ig]];
 if(R(/estado|seguimiento|mi pedido|mis pedidos|donde esta mi|ya llego|cuando llega|cancelar/,t)){if(R(/cancel/,t))return['Mientras tu pedido esté "pendiente" puedes cancelarlo en "Mis pedidos" con el botón Cancelar.',[A.ped]];return['Los estados son: pendiente → comprobante enviado → pagado → entregado. Míralo en "Mis pedidos" (necesitas haber ingresado).',[A.ped]]}
 if(R(/como (pido|compro|hago|ordeno)|pedir|comprar|hacer un pedido|carrito|pedido/,t))return['Es fácil: 1) Ingresa o crea tu cuenta. 2) Ve al Catálogo y toca "Agregar al pedido". 3) Abre 🛒 Pedido, revisa el total y confirma. 4) Sube tu comprobante de pago en "Mis pedidos".',[A.cat,A.cart]];
 if(R(/report|reclamo|queja|danad|dano|roto|derret|mal estado|problema|llego mal/,t))return['Si algo llegó mal, entra a "Reportar", elige tu pedido, cuéntanos qué pasó y adjunta una foto (máx. 2 MB). Verás el estado de tu reporte ahí mismo.',[A.rep]];
@@ -591,7 +654,7 @@ if(R(/(^| )(mi )?cuenta( |$)|ingresar|iniciar sesion|registr|login|crear usuario
 if(R(/tema|oscuro|claro|modo|dark/,t))return['Arriba hay un selector de tema: Sistema 🖥️, Claro ☀️ u Oscuro 🌙.',[A.th]];
 if(R(/admin|administrador|panel/,t))return['El panel de administrador es solo para el dueño de la tienda: ahí se agregan productos, se cambian precios y se revisan pedidos y reportes.'];
 if(R(/donde|ubicacion|direccion|quedan|estan ubicad|local|tienda fisica|visitar/,t)&&!R(/proceso|cacao sale|viene/,t))return['Estamos en Quillabamba, La Convención · Cusco, Perú 📍. Para direcciones exactas o visitas, escríbenos por redes.',[A.fb,A.ig]];
-if(R(/redes|facebook|instagram|tiktok|contacto|contactar|escribir|whatsapp|telefono|celular|numero|horario|atienden|abierto/,t))return['No tengo teléfono ni horarios cargados aquí, pero nos responden por redes sociales 📲',[A.fb,A.ig,A.tt]];
+if(R(/redes|facebook|instagram|tiktok|contacto|contactar|escribir|whatsapp|telefono|celular|numero|horario|atienden|abierto/,t))return['Escríbenos por WhatsApp al 930 508 729 📲 o por nuestras redes.',[A.wa,A.fb,A.ig]];
 if(R(/envio|delivery|entrega|despacho|reparto|llevan a|provincia/,t))return['La página promete entrega cuidada 🚚 y, si algo llega dañado, puedes reportarlo con foto. Costos y zonas de envío no los tengo; consúltalos por redes antes de pedir.',[A.fb,A.rep]];
 if(R(/quien (te |la |lo )?(creo|hizo|desarrollo|diseno|programo)|creador|autor|proyecto|instituto|istp|yeral/,t))return['Esta página es el proyecto de Yeral Itusaca, del ISTP Urusayhua 🎓.'];
 const ps=db.prods;if(!ps.length)return['Aún no hay productos cargados.'];
